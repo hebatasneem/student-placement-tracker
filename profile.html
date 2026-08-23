@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerTrack | Student Profile</title>
+
+    <link rel="stylesheet" href="css/profile.css">
+
+</head>
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            C
+        </div>
+
+        <div>
+            <h2>CareerTrack</h2>
+            <span>Placement Planner</span>
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <a href="dash.html" class="nav-link">
+            <span>⌂</span>
+            Dashboard
+        </a>
+
+        <a href="profile.html" class="nav-link active">
+            <span>👤</span>
+            Profile
+        </a>
+
+        <a href="tasks.html" class="nav-link">
+            <span>✓</span>
+            My Tasks
+        </a>
+
+        <a href="recom.html" class="nav-link">
+            <span>💡</span>
+            Recommendations
+        </a>
+
+        <a href="achieve.html" class="nav-link">
+            <span>🏆</span>
+            Achievements
+        </a>
+
+        <a href="analytics.html" class="nav-link">
+            <span>📊</span>
+            Analytics
+        </a>
+
+        <a href="history.html" class="nav-link">
+            <span>🕘</span>
+            History
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <button onclick="logout()" class="logout-btn">
+            ↪ &nbsp; Logout
+        </button>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+
+    <!-- Header -->
+
+    <div class="page-header">
+
+        <div>
+
+            <p class="small-title">
+                STUDENT PROFILE
+            </p>
+
+            <h1>
+                My Profile
+            </h1>
+
+            <p class="subtitle">
+                Manage your academic and career information
+            </p>
+
+        </div>
+
+
+        <div class="profile-avatar" id="profileAvatar">
+            S
+        </div>
+
+    </div>
+
+
+
+    <!-- Profile Card -->
+
+    <section class="profile-card">
+
+
+        <!-- Profile Header -->
+
+        <div class="profile-header">
+
+            <div class="large-avatar" id="largeAvatar">
+                S
+            </div>
+
+            <div>
+
+                <h2 id="studentName">
+                    Student Name
+                </h2>
+
+                <p id="studentEmail">
+                    student@email.com
+                </p>
+
+                <span class="profile-status">
+                    ✓ Profile Active
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Academic Information -->
+
+        <div class="section-title">
+
+            <div class="section-icon academic-icon">
+                🎓
+            </div>
+
+            <div>
+
+                <h2>
+                    Academic Information
+                </h2>
+
+                <p>
+                    Enter your current academic details
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+
+            <div class="form-group">
+
+                <label>
+                    Branch / Department
+                </label>
+
+                <input
+                    type="text"
+                    id="branch"
+                    placeholder="Example: Computer Science Engineering"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Academic Year
+                </label>
+
+                <select id="year">
+
+                    <option value="">
+                        Select Year
+                    </option>
+
+                    <option value="1st Year">
+                        1st Year
+                    </option>
+
+                    <option value="2nd Year">
+                        2nd Year
+                    </option>
+
+                    <option value="3rd Year">
+                        3rd Year
+                    </option>
+
+                    <option value="4th Year">
+                        4th Year
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Current CGPA
+                </label>
+
+                <input
+                    type="number"
+                    id="cgpa"
+                    placeholder="Example: 8.5"
+                    step="0.01"
+                    min="0"
+                    max="10"
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Career Information -->
+
+        <div class="section-title career-title">
+
+            <div class="section-icon career-icon">
+                💼
+            </div>
+
+            <div>
+
+                <h2>
+                    Career Information
+                </h2>
+
+                <p>
+                    Define your career goals and placement targets
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+
+            <div class="form-group">
+
+                <label>
+                    Career Goal
+                </label>
+
+                <input
+                    type="text"
+                    id="careerGoal"
+                    placeholder="Example: Software Developer"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Target Company
+                </label>
+
+                <input
+                    type="text"
+                    id="targetCompany"
+                    placeholder="Example: Google, Microsoft, TCS"
+                >
+
+            </div>
+
+
+            <div class="form-group full-width">
+
+                <label>
+                    Placement Goal
+                </label>
+
+                <textarea
+                    id="placementGoal"
+                    placeholder="Describe what you want to achieve through your placement preparation..."
+                    rows="4"
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Save -->
+
+        <div class="form-actions">
+
+            <button
+                onclick="saveProfile()"
+                class="save-btn"
+            >
+                ✓ Save Profile
+            </button>
+
+            <a
+                href="dash.html"
+                class="back-btn"
+            >
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <p
+            id="message"
+            class="message"
+        ></p>
+
+
+    </section>
+
+
+
+    <!-- Profile Tips -->
+
+    <section class="tips-card">
+
+        <div class="tips-icon">
+            💡
+        </div>
+
+        <div>
+
+            <h3>
+                Profile Tip
+            </h3>
+
+            <p>
+                Keep your academic and career information updated.
+                Your profile information will help personalize your
+                placement roadmap and recommendations.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <footer>
+
+        © 2026 CareerTrack • Student Career Roadmap & Placement Readiness System
+
+    </footer>
+
+
+</main>
+
+
+<script src="js/profile.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CareerTrack | Dashboard</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ========================= -->
+    <!-- Sidebar -->
+    <!-- ========================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                C
+            </div>
+
+            <div>
+
+                <h2>CareerTrack</h2>
+
+                <span>
+                    Placement Planner
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="dash.html"
+               class="nav-link active">
+
+                <span>⌂</span>
+                Dashboard
+
+            </a>
+
+
+            <a href="profile.html"
+               class="nav-link">
+
+                <span>👤</span>
+                Profile
+
+            </a>
+
+
+            <a href="tasks.html"
+               class="nav-link">
+
+                <span>✓</span>
+                My Tasks
+
+            </a>
+
+
+            <a href="recom.html"
+               class="nav-link">
+
+                <span>💡</span>
+                Recommendations
+
+            </a>
+
+
+            <a href="achieve.html"
+               class="nav-link">
+
+                <span>🏆</span>
+                Achievements
+
+            </a>
+
+
+            <a href="analytics.html"
+               class="nav-link">
+
+                <span>📊</span>
+                Analytics
+
+            </a>
+
+
+            <a href="history.html"
+               class="nav-link">
+
+                <span>🕘</span>
+                History
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <button onclick="logout()"
+                    class="logout-btn">
+
+                <span>↪</span>
+                Logout
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ========================= -->
+    <!-- Main Content -->
+    <!-- ========================= -->
+
+    <main class="main-content">
+
+
+        <!-- Top Bar -->
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="small-title">
+                    STUDENT PLACEMENT TRACKER
+                </p>
+
+
+                <h1 id="welcome">
+                    Welcome back 👋
+                </h1>
+
+
+                <p class="subtitle">
+
+                    Stay consistent. Build your skills.
+                    Get placement ready.
+
+                </p>
+
+            </div>
+
+
+            <div class="profile-circle"
+                 id="profileInitial">
+
+                S
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ========================= -->
+        <!-- Statistics -->
+        <!-- ========================= -->
+
+        <section class="stats-grid">
+
+
+            <!-- Overall Progress -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon green">
+                        📈
+                    </div>
+
+                    <span class="stat-label">
+                        Overall Progress
+                    </span>
+
+                </div>
+
+
+                <h2 id="progress">
+                    0%
+                </h2>
+
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill"
+                        id="progressBar">
+                    </div>
+
+                </div>
+
+
+                <p class="stat-description">
+
+                    Keep completing your
+                    preparation tasks
+
+                </p>
+
+            </div>
+
+
+
+            <!-- Placement Readiness -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon blue">
+                        🎯
+                    </div>
+
+                    <span class="stat-label">
+                        Placement Readiness
+                    </span>
+
+                </div>
+
+
+                <h2 id="readiness">
+                    Beginner
+                </h2>
+
+
+                <p class="readiness-text">
+
+                    Based on your preparation
+                    progress
+
+                </p>
+
+            </div>
+
+
+
+            <!-- Completed Tasks -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon purple">
+                        ✓
+                    </div>
+
+                    <span class="stat-label">
+                        Completed Tasks
+                    </span>
+
+                </div>
+
+
+                <h2 id="completedTasks">
+                    0
+                </h2>
+
+
+                <p class="stat-description">
+
+                    Tasks successfully completed
+
+                </p>
+
+            </div>
+
+
+
+            <!-- Current Streak -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon orange">
+                        🔥
+                    </div>
+
+                    <span class="stat-label">
+                        Current Streak
+                    </span>
+
+                </div>
+
+
+                <h2 id="streak">
+                    0 Days
+                </h2>
+
+
+                <p class="stat-description">
+
+                    Keep your preparation
+                    consistent
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================= -->
+        <!-- Main Dashboard Grid -->
+        <!-- ========================= -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- ========================= -->
+            <!-- Preparation Overview -->
+            <!-- ========================= -->
+
+            <div class="dashboard-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Preparation Overview
+                        </h2>
+
+
+                        <p>
+
+                            Your placement preparation
+                            at a glance
+
+                        </p>
+
+                    </div>
+
+
+                    <span class="card-icon">
+                        📚
+                    </span>
+
+                </div>
+
+
+
+                <!-- Technical Skills -->
+
+                <div class="overview-item">
+
+                    <div class="overview-title">
+
+                        <span>
+                            Technical Skills
+                        </span>
+
+
+                        <strong id="technicalProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="mini-progress">
+
+                        <div
+                            class="mini-progress-fill"
+                            id="technicalBar"
+                            style="width:0%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Aptitude -->
+
+                <div class="overview-item">
+
+                    <div class="overview-title">
+
+                        <span>
+                            Aptitude
+                        </span>
+
+
+                        <strong id="aptitudeProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="mini-progress">
+
+                        <div
+                            class="mini-progress-fill"
+                            id="aptitudeBar"
+                            style="width:0%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Projects -->
+
+                <div class="overview-item">
+
+                    <div class="overview-title">
+
+                        <span>
+                            Projects
+                        </span>
+
+
+                        <strong id="projectProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="mini-progress">
+
+                        <div
+                            class="mini-progress-fill"
+                            id="projectBar"
+                            style="width:0%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Communication -->
+
+                <div class="overview-item">
+
+                    <div class="overview-title">
+
+                        <span>
+                            Communication
+                        </span>
+
+
+                        <strong id="communicationProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="mini-progress">
+
+                        <div
+                            class="mini-progress-fill"
+                            id="communicationBar"
+                            style="width:0%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ========================= -->
+            <!-- Quick Actions -->
+            <!-- ========================= -->
+
+            <div class="dashboard-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Quick Actions
+                        </h2>
+
+
+                        <p>
+
+                            Continue your placement
+                            journey
+
+                        </p>
+
+                    </div>
+
+
+                    <span class="card-icon">
+                        ⚡
+                    </span>
+
+                </div>
+
+
+
+                <div class="quick-actions">
+
+
+                    <!-- Manage Tasks -->
+
+                    <a href="tasks.html"
+                       class="action-card">
+
+                        <div class="action-icon green-bg">
+                            ✓
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Manage Tasks
+                            </h3>
+
+
+                            <p>
+
+                                Add and track
+                                preparation tasks
+
+                            </p>
+
+                        </div>
+
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+
+                    <!-- Recommendations -->
+
+                    <a href="recom.html"
+                       class="action-card">
+
+                        <div class="action-icon blue-bg">
+                            💡
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                View Recommendations
+                            </h3>
+
+
+                            <p>
+
+                                Improve your
+                                weaker areas
+
+                            </p>
+
+                        </div>
+
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+
+                    <!-- Analytics -->
+
+                    <a href="analytics.html"
+                       class="action-card">
+
+                        <div class="action-icon purple-bg">
+                            📊
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                View Analytics
+                            </h3>
+
+
+                            <p>
+
+                                Analyze your
+                                preparation
+
+                            </p>
+
+                        </div>
+
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+
+                    <!-- Achievements -->
+
+                    <a href="achieve.html"
+                       class="action-card">
+
+                        <div class="action-icon orange-bg">
+                            🏆
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Achievements
+                            </h3>
+
+
+                            <p>
+
+                                Check your
+                                earned badges
+
+                            </p>
+
+                        </div>
+
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================= -->
+        <!-- Bottom Section -->
+        <!-- ========================= -->
+
+        <section class="bottom-grid">
+
+
+            <!-- Placement Goal -->
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    🎯
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Placement Goal
+                    </h3>
+
+
+                    <p>
+
+                        Keep working towards
+                        your target career.
+
+                    </p>
+
+
+                    <a href="profile.html">
+                        View Profile →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Build Streak -->
+
+            <div class="info-card">
+
+                <div class="info-icon streak-icon">
+                    🔥
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Build Your Streak
+                    </h3>
+
+
+                    <p>
+
+                        Complete tasks regularly
+                        to maintain consistency.
+
+                    </p>
+
+
+                    <a href="tasks.html">
+                        Continue Preparing →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ========================= -->
+        <!-- Footer -->
+        <!-- ========================= -->
+
+        <footer>
+
+            <p>
+
+                © 2026 CareerTrack •
+                Student Career Roadmap &
+                Placement Readiness System
+
+            </p>
+
+        </footer>
+
+
+    </main>
+
+
+
+    <!-- Dashboard JavaScript -->
+
+    <script src="js/dashboard.js"></script>
+
+
+</body>
+
+</html>
